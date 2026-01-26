@@ -1,0 +1,114 @@
+<ion-header class="repair-header">
+  <ion-toolbar>
+    <ion-title>
+      <span>修繕申請</span>
+    </ion-title>
+    <ion-buttons left>
+      <button ion-button (click)="back()">
+        <ion-icon name="arrow-dropleft" style="color:#b0e0fe; font-size: 40px;"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div id="table">
+    <ion-list>
+      <!-- 地址 -->
+      <ion-item>
+        <ion-icon name="md-pin" item-start style="font-size: 36px; color: #1b587c;"></ion-icon>
+        <ion-select [(ngModel)]="option" interface="popover" (ionChange)="address_change()">
+          <ng-container *ngFor="let group of addr_arr;let i = index;">
+            <ion-option value="{{ group }}">{{ group }}</ion-option>
+          </ng-container>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+    <ion-list>
+      <!-- 聯絡人 -->
+      <ion-item>
+        <ion-icon name="ios-contact" item-start style="font-size: 36px; color: #1b587c;"></ion-icon>
+        <ion-input type="text" [(ngModel)]="a3" name="title" placeholder="聯絡人" style="font-size: 16px;"></ion-input>
+      </ion-item>
+      <!-- 電話 -->
+      <ion-item>
+        <ion-icon name="ios-call" item-start style="font-size: 36px; color: #1b587c;"></ion-icon>
+        <ion-input type="text" [(ngModel)]="a4" name="title" placeholder="電話" style="font-size: 16px;"></ion-input>
+      </ion-item>
+    </ion-list>
+    <ion-list>
+      <!-- 樓層 -->
+      <ion-item>
+        <ion-icon name="ios-home" item-start style="font-size: 36px; color: #1b587c;"></ion-icon>
+        <ion-select [(ngModel)]="a1" interface="popover" (ionChange)="change_floor()">
+          <ng-container *ngFor="let group of floor_arr;let i = index;">
+            <ion-option value="{{ group[1] }}">{{ group[0] }}</ion-option>
+          </ng-container>
+        </ion-select>
+      </ion-item>
+      <!-- 地點 -->
+      <ion-item>
+        <ion-icon name="ios-analytics" item-start style="font-size: 36px; color: #1b587c;"></ion-icon>
+        <ion-select [(ngModel)]="a2" interface="popover" (ionChange)="change_area()">
+          <ion-option *ngFor="let group of area_list">{{ group }}</ion-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+    <!-- 需要修繕的器具 -->
+    <ion-list>
+      <ion-item>
+        <ion-icon name="md-cog" item-start style="font-size: 36px; color: #1b587c;"></ion-icon>
+        <ion-select [(ngModel)]="a6" interface="popover">
+          <ion-option *ngFor="let group of item_list">{{ group }}</ion-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <!-- 敘述欄位 -->
+    <ion-grid id="table1">
+      <ion-row style="border-top-right-radius: 5px;border-top-left-radius: 5px;">
+        <ion-col
+          style="border-top-right-radius: 5px;border-top-left-radius: 5px; background-color: #87c6ee;">敘述</ion-col>
+      </ion-row>
+      <ion-row style="border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">
+        <ion-col style="border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">
+          <textarea [(ngModel)]="a5" name="description" placeholder="說明 200字以內" style="padding:5px 10px"></textarea>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- 相片影片上傳區 -->
+    <ion-grid id="table2">
+      <ion-row style="border-top-right-radius: 5px;border-top-left-radius: 5px;">
+        <ion-col
+          style="border-top-right-radius: 5px;border-top-left-radius: 5px; background-color: #87c6ee;">相片</ion-col>
+      </ion-row>
+      <ion-row style="border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">
+        <ion-col col-12 style="height: 2em; border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;"><ion-icon
+            class="md-photos" name="md-photos" item-start (click)="file.click()"></ion-icon></ion-col>
+        <ion-col col-4 *ngFor="let group of img_show_array;let i = index;"
+          style="border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">
+          <div style="position: relative;">
+            <!-- 右上角刪除叉叉 -->
+            <ion-icon name="md-close" (click)="delete_image(i)" id="cancel_butn"></ion-icon>
+            <!-- 顯示上傳圖片 -->
+            <img [src]="img_show_array[i]" (click)="showImage($event,img_show_array[i])" />
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- 提交表單 -->
+    <ion-item style="text-align: center;margin-top:15px;" no-lines>
+      <button size="large" class="submit_butn" type="submit" (click)="callrepair()" expand="block">
+        <ion-icon name="send" style="color: #1b587c;"></ion-icon>
+      </button>
+    </ion-item>
+
+  </div>
+
+  <!-- 選擇要上傳的照片或影片 -->
+  <input type="file" style="visibility:hidden;display:none;" #file name="attachment" accept="video/*|audio/*|image/*"
+    (change)="fileChange($event)" multiple>
+
+</ion-content>

@@ -1,0 +1,157 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <span>修繕進度</span>
+    </ion-title>
+    <ion-buttons left>
+      <button ion-button (click)="back()">
+        <ion-icon name="arrow-dropleft" style="color:#000000; font-size: 40px;"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="background-color:white;margin:auto">
+  <div class="crumbs">
+    <!-- 璞真人員:共7階段-->
+    <ng-template #pjMember>
+      <ul>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '修繕申請' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            修繕<br>申請
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '派修判斷' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            派修<br>判斷
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '修繕指派' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            修繕<br>指派
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '廠商聯繫' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            廠商<br>聯繫
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '費用檢核' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            費用<br>簽核
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '修繕作業' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            修繕<br>作業
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '結案留存' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            結案<br>留存
+          </span>
+        </li>
+      </ul>
+    </ng-template>
+    <!-- 其他登入者: 共4階段 -->
+    <ng-template #notPjMember>
+      <ul>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '申請成案' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            申請<br>成案
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '廠商聯繫' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            廠商<br>聯繫
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '修繕作業' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            修繕<br>作業
+          </span>
+        </li>
+        <li>
+          <span style="margin-right: 6px;"
+            [ngStyle]=" {'background-color':  status == '已結案' ? '#a6d4e8' : 'rgb(191,191,191)'}">
+            修繕<br>完成
+          </span>
+        </li>
+      </ul>
+    </ng-template>
+    <!-- 根據登入者身分顯示對應navbar (根據isPJ變數來動態渲染不同的模板)-->
+    <ng-container *ngTemplateOutlet="isPJ ? pjMember : notPjMember"></ng-container>
+
+  </div>
+
+  <ion-grid id="table1">
+    <ion-row>
+      <ion-col style="border-top-left-radius: 5px;">申請日期</ion-col>
+      <ion-col style="border-top-right-radius: 5px;">{{ sales_CR_date }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>叫修單號</ion-col>
+      <ion-col>
+        {{ sales_list_number }}
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>位置</ion-col>
+      <ion-col style="max-width:22%">{{ sales_CR_household }}</ion-col>
+      <ion-col>樓層</ion-col>
+      <ion-col style="max-width:22%">{{ sales_CR_floor }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>項目</ion-col>
+      <ion-col>{{ sales_DO_BH_item }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col style="border-bottom-left-radius: 5px;">設備</ion-col>
+      <ion-col style="border-bottom-right-radius: 5px;">{{ sales_DO_BH_equipment }}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid id="table2">
+    <ion-row>
+      <ion-col style="border-top-right-radius: 5px;border-top-left-radius: 5px;">敘述</ion-col>
+    </ion-row>
+    <ion-row style="border:rgb(191,191,191) 2px solid">
+      <ion-col style="border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">{{ sales_CR_description
+        }}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid id="table3">
+    <ion-row>
+      <ion-col style="border-top-right-radius: 5px;border-top-left-radius: 5px;">相片</ion-col>
+    </ion-row>
+    <ion-row style="border:rgb(191,191,191) 2px solid">
+      <ion-col style="border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">
+        <ion-slides class="image-slider" slidesPerView="2" style="max-height: 6em;">
+          <ion-slide style="border:solid 1px rgb(180, 180, 180);margin-left:5px;padding:3px;border-radius: 5px;"
+            *ngFor="let url of imgUrl;let i = index;">
+
+            <!-- 照片 -->
+            <img *ngIf="file_array[i]=='jpg' || file_array[i]=='png' || file_array[i]=='jpeg';else video"
+              src="{{ url.url }}" imageViewer (click)="showImage($event,url.url )">
+            <!--影片-->
+            <ng-template #video>
+              <video style="max-height: 350px;" src="{{ url.url }}" autoplay></video>
+            </ng-template>
+          </ion-slide>
+        </ion-slides>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

@@ -1,0 +1,21 @@
+page-forget1 {
+  .toolbar-background-ios{
+    background-color: transparent;
+  }
+  .toolbar-background-md{
+    background-color: transparent;
+  }
+  #button{
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    width:100px;
+    height: 40px;
+  }
+  #button:hover{
+        background-color: rgb(255, 255, 255);
+        border: rgb(153, 153, 153) solid 1px;
+        color: rgb(0, 0, 0);
+        transition: 0.4s;
+        font-weight:bold;
+  }
+}

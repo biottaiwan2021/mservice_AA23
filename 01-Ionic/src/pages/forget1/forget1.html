@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <button ion-button icon-only class="custom-back-button" (click)="back()">
+        <ion-icon ios="ios-arrow-dropleft" md="md-arrow-dropleft" style="color: #000000;"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="font-family: 'SimSun';background-color: white;" padding>
+  <ion-grid>
+    <ion-row color="primary" justify-content-center>
+      <ion-col align-self-center size-md="6" size-lg="5" size-xs="12">
+        <ion-title style="font-family: '微軟正黑體'; text-align: center; font-weight: bold;">忘記密碼</ion-title>
+        <ion-item no-lines
+          style=" font-family: 'SimSun'; background-color:white; height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 2.8vh;">信箱</ion-label>
+          <ion-input name="email" type="email" [(ngModel)]="email" required
+            style="background-color:#FFE89B;  border-radius: 25px;"></ion-input>
+        </ion-item>
+        <ion-item no-lines style="text-align: center;margin-top:15px;" no-lines>
+          <button id="button" size="large"
+            style="background-color: #1b587c; font-size:2.8vh;width:200px;border-radius:10px;" type="submit"
+            (click)="forget1()" expand="block">送出</button>
+        </ion-item>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

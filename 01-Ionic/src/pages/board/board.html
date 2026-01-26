@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-navbar style="text-align-last: center;padding: 0;position:relative">
+    <!-- 建商圖片 -->
+    <img src="assets/imgs/AA23_board_photo.jpeg" alt="AA_23_cover"
+      style="width: 100%; height: 280px; object-fit: cover; opacity:0.87;">
+  </ion-navbar>
+</ion-header>
+
+<ion-content style="text-align: center;background-color:#FFFFFF;">
+  <ion-list style="margin:0;">
+    <ion-item
+      style="margin-top: 24%; background-color: inherit;border:none;font-weight: bold;font-size:1.8em;color: black;">
+      公告
+    </ion-item>
+  </ion-list>
+  <!-- 公佈欄訊息 -->
+  <!-- <ion-card [@moreInfo]="state[i]" style="border-radius: 8px;width: 94%;margin:12px auto;position: relative;"
+    *ngFor="let group of board_data;let i = index;" [ngStyle]="{'height': card_height[i]}"> -->
+  <ion-card [@moreInfo]="state[i]"
+    style="border-radius: 8px; width: 94%; margin:12px auto; position: relative; height: auto;"
+    *ngFor="let group of board_data; let i = index;">
+    <!-- 訊息預覽 -->
+    <ion-item>
+      <h1 class="card-title">{{ group[0] }}</h1> <!--標題-->
+      <p class="card-date">{{ group[1] }}</p> <!--日期-->
+    </ion-item>
+    <!-- 訊息開啟狀態 -->
+    <ion-card-content *ngIf="state[i]=='open'">
+      <p class="card-content">{{ group[2] }}</p> <!--訊息內容-->
+    </ion-card-content>
+    <ion-item style="position: absolute;bottom: 1px;">
+      <!-- 訊息關閉時出現的線和提示詞 -->
+      <hr *ngIf="state[i]=='close'"
+        style="width: 70%;float: left; height: 2px; background-color:#a6d4e8; margin-right: 1em;">
+      <a *ngIf="state[i]=='close'" style="color: #a6d4e8;font-size: 1.2em;" (click)="moreInfo(i)">></a>
+      <!-- 向上關閉訊息箭頭 -->
+      <a *ngIf="state[i]=='open'" style="float: right;"><ion-icon style="color: #a6d4e8;font-size: 1.2em;"
+          name="ios-arrow-up" (click)="moreInfo(i)"></ion-icon></a>
+    </ion-item>
+  </ion-card>
+</ion-content>

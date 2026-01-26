@@ -1,0 +1,107 @@
+<ion-header style="background-color: white;">
+  <ion-toolbar>
+    <ion-title style="font-family: '微軟正黑體';">
+      <span>註冊申請</span>
+    </ion-title>
+    <ion-buttons left>
+      <button ion-button (click)="back()">
+        <ion-icon name="arrow-dropleft" style="color:#000000; font-size: 36px; margin-left: 10px;"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- 表單的對應欄位變數要再檢查一次~ -->
+<ion-content style="font-family: '微軟正黑體';background-color: white;">
+  <ion-grid>
+    <ion-row color="primary" justify-content-center>
+      <ion-col align-self-center size-md="6" size-lg="5" size-xs="12">
+        <!-- 案名 -->
+        <ion-item style="height:45px; margin-left: auto; margin-right: auto; width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 1.4em;">案名</ion-label>
+          <ion-label style="background-color: #FFE89B; border-radius: 25px; font-size: 1.4em;" required>文林北路</ion-label>
+        </ion-item>
+        <!-- 地址 -->
+        <ion-item style="height:45px; margin-left: auto; margin-right: auto; margin-top:15px; width:290px;">
+          <ion-label style="color:rgb(0,0,0);font-weight: bold;font-size: 1.4em;max-width:70px;">
+            <span *ngIf="address==''" style="color:rgb(192, 36, 36);">* </span>
+            <span *ngIf="address!=''">* </span>
+            地址
+          </ion-label>
+          <ion-select id='second_layer'
+            style="font-size: 1.4em;min-width:200px; background-color: #FFE89B; border-radius: 25px;"
+            [(ngModel)]="address" interface="popover" (ionChange)="address_change()">
+            <ion-option *ngFor="let item of addr_arr;let i = index;" value="{{ item }}" style="font-size: 1.4em;">{{
+              item }}</ion-option>
+          </ion-select>
+        </ion-item>
+        <!-- 樓層 -->
+        <ion-item style=" height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 1.4em;">
+            <span *ngIf="floor==''" style="color:rgb(192, 36, 36);">* </span>
+            <span *ngIf="floor!=''">* </span>
+            樓層</ion-label>
+          <ion-select id='second_layer'
+            style="font-size: 1.4em;min-width:200px; background-color: #FFE89B; border-radius: 25px;"
+            [(ngModel)]="floor" interface="popover">
+            <ng-container *ngFor="let group of floor_arr;let i = index;">
+              <ion-option value="{{ group[1] }}">{{ group[0] }}</ion-option>
+            </ng-container>
+          </ion-select>
+        </ion-item>
+        <!-- 姓名 -->
+        <ion-item style="height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 1.4em;">
+            <span *ngIf="name==''" style="color:rgb(192, 36, 36);">* </span>
+            <span *ngIf="name!=''">* </span>
+            姓名</ion-label>
+          <ion-input name="name" type="text" [(ngModel)]="name" required
+            style="background-color: #FFE89B; border-radius: 25px;"></ion-input>
+        </ion-item>
+        <!-- 密碼 -->
+        <ion-item style=" height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color:rgb(0,0,0);font-weight: bold;font-size: 1.4em;">
+            <span *ngIf="password==''" style="color:rgb(192, 36, 36);">* </span>
+            <span *ngIf="password!=''">* </span>
+            密碼</ion-label>
+          <ion-input name="password" type="password" [(ngModel)]="password" required
+            style="background-color: #FFE89B; border-radius: 25px;"></ion-input>
+        </ion-item>
+        <!-- 電話 -->
+        <ion-item style="height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size:1.4em;">電話</ion-label>
+          <ion-input name="phone" type="text" [(ngModel)]="phone" required
+            style="background-color: #FFE89B; border-radius: 25px;"></ion-input>
+        </ion-item>
+        <!-- line ID -->
+        <ion-item style="height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 1.4em;">Line ID</ion-label>
+          <ion-input name="line" type="text" [(ngModel)]="line" required
+            style="background-color: #FFE89B; border-radius: 25px;"></ion-input>
+        </ion-item>
+        <!-- 郵件 -->
+        <ion-item style="height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 1.4em;">
+            <span *ngIf="email==''" style="color:rgb(192, 36, 36);">* </span>
+            <span *ngIf="email!=''">* </span>
+            Mail</ion-label>
+          <ion-input name="email" type="email" [(ngModel)]="email" required
+            style=" background-color: #FFE89B; border-radius: 25px;"></ion-input>
+          <!-- 信箱認證按鈕 -->
+          <!-- <ion-buttons item-right>
+            <button ion-button (click)="get_verify()" title="請先進行信箱驗證"
+              style="background-color: #a6d4e8;  border-radius: 25px;">
+              <ion-icon name="mail"></ion-icon>
+            </button>
+          </ion-buttons> -->
+        </ion-item>
+        <!-- 提交表單 -->
+        <ion-item style="text-align: center;margin-top:15px;background-color:white; margin-top: 20px;" no-lines>
+          <button id="button" size="large"
+            style="background-color: #1b587c;font-size:1.4em;width:100px;border-radius:10px;" type="submit"
+            (click)="register()" expand="block">送出</button>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

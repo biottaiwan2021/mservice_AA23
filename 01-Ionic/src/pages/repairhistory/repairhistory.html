@@ -1,0 +1,65 @@
+<ion-header style="background-color:#FFFFFF;">
+  <ion-toolbar>
+    <ion-title>
+      <span>修繕紀錄</span>
+    </ion-title>
+    <ion-buttons left>
+      <button ion-button (click)="back()" style="color: #1b587c;">
+        <ion-icon name="arrow-dropleft" style="font-size: 40px;"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="background-color:#FFFFFF;margin:auto">
+  <ng-container *ngFor="let group of all_data;let i = index;">
+    <div style="width: 100%;text-align: center;">
+      <ion-card style="border-radius: 10px;width: 90%;margin:12px auto;position: relative;position: relative;">
+        <ion-item style="margin-top: 0.7em;margin-bottom: -1em;">
+          <h1 style="font-weight:bolder;">{{ group['sales_DO_BH_item'] }}
+            <span style="float:right;color: #748FA5;font-size: 0.7em;font-weight:normal" *ngIf="status[i] != '已結案'">
+              <ion-icon name="ios-information-circle-outline" style="font-weight: bolder;"></ion-icon>
+              {{ status[i] }}
+            </span>
+            <span style="float:right;color:rgb(120,120,120);font-size: 0.7em;font-weight:normal"
+              *ngIf="status[i] == '已結案'">
+              <ion-icon name="ios-information-circle-outline" style="font-weight: bolder;">
+              </ion-icon>{{ status[i] }}
+            </span>
+          </h1>
+        </ion-item>
+        <!-- 照片或影片區 -->
+        <ion-item>
+          <ion-slides class="image-slider" style="min-height: 8em;" pager>
+            <ion-slide style="border-radius: 5px;min-width:100%;"
+              *ngFor="let url of imgUrl[group['sales_list_number_combine']];let j = index;">
+
+              <img style="height: 10em;margin: auto;"
+                *ngIf="file_array[group['sales_list_number_combine']][j]=='jpg' || file_array[group['sales_list_number_combine']][j]=='png' || file_array[group['sales_list_number_combine']][j]=='jpeg';else video"
+                src="{{ url.url }}" imageViewer>
+
+              <ng-template #video>
+                <video style="height: 10em;" src="{{ url.url }}" autoplay></video>
+              </ng-template>
+            </ion-slide>
+          </ion-slides>
+        </ion-item>
+        <!-- 日期 -->
+        <ion-card-content style="margin-top: 2em;">
+          <p style="font-size: 1.2em;text-align: left;">
+            <ion-icon name="ios-clock-outline" style="color: rgb(22,161,197);font-weight: bolder;"></ion-icon>
+            {{ group['sales_CR_date'] }}
+          </p>
+          <p style="font-size: 1.2em;text-align: left;margin-top: 0.8em;">
+            <ion-icon name="ios-clipboard-outline" style="font-weight: bolder;"></ion-icon>
+            {{ group['sales_case_number'] }}-{{ group['sales_list_number'] }}-{{ group['sales_list_number2'] }}
+            <a style="margin-top: 1em; margin-bottom: 0.3em;color: #000000;font-size: 1.2em;float: right;"
+              (click)="repairprogress(group['sales_id'], i)">more ></a>
+          </p>
+
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ng-container>
+
+</ion-content>

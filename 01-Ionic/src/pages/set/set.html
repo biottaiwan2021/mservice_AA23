@@ -1,0 +1,24 @@
+<ion-content style="text-align: center;background-color: #FFFFFF;">
+  <ion-list>
+    <ion-item (click)="logout()">
+      <ion-icon name="md-exit" item-start></ion-icon>
+        登出
+    </ion-item>
+  </ion-list>
+  
+  <ion-card style="border-radius: 8px;width: 94%;margin:12px auto;position: relative;"> 
+    <ion-item>
+      <h1>售服管理平台 {{ type_info[0] }} <span style="color: rgb(180,180,180);font-size: 0.7em;float: right;margin-top: 0.3em;">{{ type_info[1] }}</span></h1>
+      <!-- <p>2021/05/06</p> -->
+    </ion-item>
+    <ion-card-content>
+    <p style="text-align: left;font-size: 1.4em;color: #000;margin-bottom: 0.45em;">更新功能</p>
+      <p style="text-align:left;white-space:pre-wrap">{{ type_info[2] }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <div style="border-radius: 8px;width: 40%;margin:0px auto;color: rgb(255,255,255);height: 2.3em;box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.1);background-color: rgb(30, 116, 236);"> 
+    <h1 (click) = "upload_version()" style="margin-top: 0;">更新版本</h1>
+  </div>
+
+ </ion-content>

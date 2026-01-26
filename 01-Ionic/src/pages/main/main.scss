@@ -1,0 +1,56 @@
+page-main {
+    ion-icon {
+        &[class*="custom-"] {
+            margin: 0 0 0 0;
+            vertical-align: middle;
+            $sz: 20px;
+            width: $sz;
+            height: $sz;
+        } // custom icons
+        &[class*="board"][ng-reflect-is-active="true"] {
+            background: url("../assets/imgs/announcement_icon.png") no-repeat 70% 70%;
+            background-size: contain;
+        }//in case of active
+        &[class*="board"][ng-reflect-is-active="false"] {
+            background: url("../assets/imgs/board_grey.png") no-repeat 50% 50%;
+            background-size: contain;
+        }//in case of inactive
+        &[class*="mail"][ng-reflect-is-active="true"] {
+            background: url("../assets/imgs/email_icon.png") no-repeat 70% 70%;
+            background-size: contain;
+        }//in case of active
+        &[class*="mail"][ng-reflect-is-active="false"] {
+            background: url("../assets/imgs/mail_grey.png") no-repeat 50% 50%;
+            background-size: contain;
+        }
+        &[class*="callrepair"][ng-reflect-is-active="true"] {
+            background: url("../assets/imgs/maintain.png") no-repeat 70% 70%;
+            background-size: contain;
+        }//in case of active
+        &[class*="callrepair"][ng-reflect-is-active="false"] {
+            background: url("../assets/imgs/callrepair_grey.png") no-repeat 50% 50%;
+            background-size: contain;
+        }
+        &[class*="site"][ng-reflect-is-active="true"] {
+            background: url("../assets/imgs/place_icon.png") no-repeat 70% 70%;
+            background-size: contain;
+        }//in case of active
+        &[class*="site"][ng-reflect-is-active="false"] {
+            background: url("../assets/imgs/site_grey.png") no-repeat 50% 50%;
+            background-size: contain;
+        }
+        &[class*="setting"][ng-reflect-is-active="true"] {
+            background: url("../assets/imgs/setting_icon.png") no-repeat 70% 70%;
+            background-size: contain;
+            
+        }//in case of active
+        &[class*="setting"][ng-reflect-is-active="false"] {
+            background: url("../assets/imgs/setting_grey.png") no-repeat 50% 50%;
+            background-size: contain;
+        }               
+        }
+        .tabs-md .tab-button[aria-selected=true] {
+            color: black;
+            padding: 0;
+        }
+}

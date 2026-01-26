@@ -1,0 +1,44 @@
+<ion-content padding style="font-family: '微軟正黑體';text-align: center;background-color:white;">
+  <!-- 最上方跑馬燈通知 -->
+  <div style="width:100%;color:rgb(25, 57, 97);position:absolute; top:0px;font-size:1.5em;" *ngIf="notify!=''"><marquee>{{ notify }}</marquee></div>
+  <!-- 封面圖片 -->
+  <img src="assets/imgs/AA23_cover_photo.png" alt="" style="height: 12%;margin:12% 0 2% 0">
+
+    <ion-grid>
+      <ion-row color="primary" justify-content-center>
+        <ion-col style="display: flex; justify-content: center; padding: 20%;">
+          <div style="-webkit-writing-mode: vertical-rl;writing-mode: vertical-rl;color:black;font-size:1.5em;margin: auto;
+                      font-family: Arial;line-height: 0.9em; text-align: center; align-items: center;">
+            珍藏瑰寶<br><br>
+            意蘊永存<br><br>
+            罕如麟<br>
+          </div>
+        </ion-col>
+      </ion-row>    
+      <ion-row color="primary" justify-content-center>
+        <ion-col align-self-center size-md="6" size-lg="5" size-xs="12">
+          <div padding style="margin-top:10px;">
+            <!-- 帳號 -->
+            <ion-item style="background-color: white;height:45px;margin-left: auto;margin-right: auto;width:94%;">
+              <ion-label style="color: #000000;font-weight: bold;font-size: 1.4em;">帳號</ion-label>
+              <ion-input name="email" type="email" [(ngModel)]="email" style="background-color: #b0e0fe; border-radius: 25px;" required></ion-input>
+            </ion-item>
+            <!-- 密碼 -->
+            <ion-item style="background-color: white;height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:94%;">
+              <ion-label style="color: #000000;font-weight: bold;font-size: 1.4em;">密碼</ion-label>
+              <ion-input name="password" type="password" [(ngModel)]="password" required style="font-size: 1em; background-color: #b0e0fe; border-radius: 25px;" *ngIf="!show_password"></ion-input>
+            </ion-item>
+            <!-- 登入 -->
+            <ion-item style="text-align: center;margin-top:15px; background-color: white;" no-lines>
+              <button style="background-color: #1b587c; font-size:1em; width:25%;border-radius:10px;" type="submit" (click)="login()" expand="block">登入</button>
+            </ion-item>
+            <!-- 註冊，忘記密碼 -->
+            <ion-item style="font-size:1em;width:300px;margin-left: auto;margin-right: auto;background-color: white;" no-lines>
+              <u style="font-size:1.3em;" (click)="register()"><strong>註冊</strong></u>
+              <u style="float:right;font-size:1.3em;" (click)="forget1()"><strong>忘記密碼</strong></u>
+            </ion-item>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+</ion-content>

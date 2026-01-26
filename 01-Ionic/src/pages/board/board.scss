@@ -1,0 +1,27 @@
+page-board {
+    .toolbar-background-ios{
+        background-color: transparent;
+      }
+    //  疑似沒有此class
+    .fixed-content{
+        margin-top: 158px!important;  
+    }  
+    // 疑似沒有此class
+    .scroll-content{
+        margin-top: 177px!important; 
+    } 
+    .toolbar-background-md{
+        background-color: transparent;
+    }
+    .card-title {
+  font-weight: 900;
+  color: #050505;
+}
+
+.card-content {
+  line-height: 1.6;
+  color: #050505;
+  text-align: left;
+}
+
+}

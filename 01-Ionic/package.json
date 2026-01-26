@@ -1,0 +1,60 @@
+{
+  "config": {
+    "ionic_webpack": "./config/webpack.config.js"
+  },
+  "name": "mservice",
+  "version": "0.0.1",
+  "author": "Ionic Framework",
+  "homepage": "http://ionicframework.com/",
+  "private": true,
+  "scripts": {
+    "start": "ionic-app-scripts serve",
+    "clean": "ionic-app-scripts clean",
+    "build": "ionic-app-scripts build",
+    "lint": "ionic-app-scripts lint"
+  },
+  "dependencies": {
+    "@angular/animations": "5.2.11",
+    "@angular/common": "5.2.11",
+    "@angular/compiler": "5.2.11",
+    "@angular/compiler-cli": "5.2.11",
+    "@angular/core": "5.2.11",
+    "@angular/forms": "5.2.11",
+    "@angular/http": "5.2.11",
+    "@angular/platform-browser": "5.2.11",
+    "@angular/platform-browser-dynamic": "5.2.11",
+    "@ionic-native/core": "~4.20.0",
+    "@ionic-native/file": "^4.0.0",
+    "@ionic-native/splash-screen": "~4.20.0",
+    "@ionic-native/status-bar": "~4.20.0",
+    "@ionic/storage": "^2.2.0",
+    "@ng-idle/core": "^2.0.0-beta.10",
+    "@ng-idle/keepalive": "^2.0.0-beta.10",
+    "angular2-moment": "^1.9.0",
+    "chart.js": "^2.9.3",
+    "cordova-plugin-file": "6.0.2",
+    "cordova-sqlite-storage": "^5.0.0",
+    "ion2-calendar": "^2.2.0",
+    "ionic-angular": "3.9.5",
+    "ionic-image-loader": "^6.3.3",
+    "ionic-stepper": "^1.1.0",
+    "ionic2-auto-complete": "^1.6.2-alpha",
+    "ionicons": "3.0.0",
+    "lodash": "^4.17.15",
+    "moment": "^2.24.0",
+    "rxjs": "5.5.11",
+    "sw-toolbox": "3.6.0",
+    "zone.js": "0.8.29"
+  },
+  "devDependencies": {
+    "@ionic/app-scripts": "3.2.2",
+    "typescript": "~2.6.2"
+  },
+  "description": "An Ionic project",
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-file": {},
+      "cordova-sqlite-storage": {}
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-navbar>
+    <ion-title style="font-family: '微軟正黑體';">修改密碼</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content style="font-family: '微軟正黑體';background-color: rgb(206,231,254);" padding>
+  <ion-grid>
+    <ion-row color="primary" justify-content-center>
+      <ion-col align-self-center size-md="6" size-lg="5" size-xs="12">
+        <!-- <ion-item style="background-color:  rgb(237,243,251);height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;border-bottom:rgb(31,73,125) solid 2px;">
+          <ion-label style="color: rgb(31,73,125);font-weight: bold;font-size: 2.8vh;">原密碼</ion-label>
+          <ion-input name="password" type="email" [(ngModel)]="old_pass" required></ion-input>
+        </ion-item> -->
+        <ion-item style="background-color: rgb(240,248,255);height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;border-bottom:rgb(146,172,136) solid 2px;">
+          <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 2.8vh;">新密碼</ion-label>
+          <ion-input name="password" type="password" [(ngModel)]="new_pass" required></ion-input>
+        </ion-item>
+          <ion-item style="background-color:  rgb(240,248,255);height:45px;margin-left: auto;margin-right: auto;margin-top:15px;width:290px;border-bottom:rgb(146,172,136) solid 2px;">
+            <ion-label style="color: rgb(0,0,0);font-weight: bold;font-size: 2.8vh;">密碼確認</ion-label>
+            <ion-input name="password" type="password" [(ngModel)]="confirm_pass" required></ion-input>
+          </ion-item>
+          <ion-item style="text-align: center;margin-top:15px;background-color: rgb(206,231,254);" no-lines>
+            <button id="button" size="large" style="background-color: rgb(127,127,127);font-size:2.8vh;width:280px;border-radius:10px;" type="submit" (click)="forget2()" expand="block">送   出</button>
+          </ion-item>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
