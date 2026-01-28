@@ -1,23 +1,27 @@
 <ion-content padding style="font-family: '微軟正黑體';text-align: center;background-color:white;">
-  <!-- 最上方跑馬燈通知 -->
-  <div style="width:100%;color:rgb(25, 57, 97);position:absolute; top:0px;font-size:1.5em;" *ngIf="notify!=''"><marquee>{{ notify }}</marquee></div>
-  <!-- 封面圖片 -->
-  <img src="assets/imgs/AA23_cover_photo.png" alt="" style="height: 12%;margin:12% 0 2% 0">
+    <!-- 最上方跑馬燈通知 -->
+    <div *ngIf="notify"
+      style="position: sticky; top: 0; z-index: 999; background: white; color: rgb(25,57,97); font-size:1.5em;">
+      <marquee>{{ notify }}</marquee>
+    </div>
+    <div style="margin-top: 80px; display:flex; justify-content:center;">
+      <img src="assets/imgs/AA23_cover_photo.png" style="width:48%; height:auto;">
+    </div>
 
     <ion-grid>
       <ion-row color="primary" justify-content-center>
-        <ion-col style="display: flex; justify-content: center; padding: 20%;">
+        <ion-col style="display: flex; justify-content: center; padding: 10%;">
           <div style="-webkit-writing-mode: vertical-rl;writing-mode: vertical-rl;color:black;font-size:1.5em;margin: auto;
-                      font-family: Arial;line-height: 0.9em; text-align: center; align-items: center;">
+                      font-family: Arial;line-height: 1.2em; letter-spacing: 0.3em;">
             珍藏瑰寶<br><br>
-            意蘊永存<br><br>
+            意藴永存<br><br>
             罕如麟<br>
           </div>
         </ion-col>
       </ion-row>    
       <ion-row color="primary" justify-content-center>
         <ion-col align-self-center size-md="6" size-lg="5" size-xs="12">
-          <div padding style="margin-top:10px;">
+          <div padding style="margin-top:10%;">
             <!-- 帳號 -->
             <ion-item style="background-color: white;height:45px;margin-left: auto;margin-right: auto;width:94%;">
               <ion-label style="color: #000000;font-weight: bold;font-size: 1.4em;">帳號</ion-label>
